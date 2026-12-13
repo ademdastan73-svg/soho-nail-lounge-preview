@@ -105,6 +105,23 @@ const dropMeshes = drops.map(({ p, s }) => {
   const m = new THREE.Mesh(dropGeo, crystal); m.position.copy(p); m.scale.setScalar(s); A.add(m); return m;
 });
 
+
+// mum alevlerinin etrafında sıcak ışık hâleleri + avizenin ortasında yumuşak parlama
+const haloTex = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(255,236,190,1)"); g.addColorStop(0.12, "rgba(255,205,130,.75)"); g.addColorStop(0.4, "rgba(255,160,70,.18)"); g.addColorStop(1, "rgba(255,140,50,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+})();
+const halos = flames.map((f) => {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.85, toneMapped: false }));
+  sp.position.copy(f.position); sp.scale.setScalar(0.9); A.add(sp); return sp;
+});
+const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.35, toneMapped: false }));
+core.position.set(0, -0.2, 0); core.scale.setScalar(7.5); A.add(core);
+// kristal yüzeylerinden kayan ışık (parıltı tarama): boncukların renk tonunu zamanla oynatır
+const tint = new THREE.Color();
+
 // parıltılar (kristallerin üstünde yanıp sönen yıldızlar)
 const sparkTex = (() => {
   const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
@@ -161,7 +178,9 @@ R.setAnimationLoop(() => {
   A.rotation.z = Math.sin(t * 0.7) * 0.025 + mouse.x * -0.03;
   A.rotation.x = Math.sin(t * 0.53) * 0.02 + mouse.y * 0.04;
   A.position.y = 0.6 + scrollK * 1.2;
-  flames.forEach((f, i) => { const k = 1 + Math.sin(t * 13 + i * 2.1) * 0.08 + Math.sin(t * 7.3 + i) * 0.06; f.scale.set(k, 1.9 * k, k); });
+  flames.forEach((f, i) => { const k = 1 + Math.sin(t * 13 + i * 2.1) * 0.08 + Math.sin(t * 7.3 + i) * 0.06; f.scale.set(k, 1.9 * k, k); halos[i].scale.setScalar(0.85 * k + 0.05); halos[i].material.opacity = 0.7 + (k - 1) * 2; });
+  core.material.opacity = 0.32 + Math.sin(t * 1.3) * 0.04;
+  crystal.emissiveIntensity = 0.3 + Math.max(0, Math.sin(t * 0.9)) * 0.25; crystal.iridescenceThicknessRange = [100 + Math.sin(t * 0.5) * 80, 400 + Math.cos(t * 0.4) * 120];
   warm.intensity = 30 + Math.sin(t * 9) * 1.5;
   dropMeshes.forEach((m, i) => { m.rotation.y = t * 0.6 + i; });
   spMat.uniforms.t.value = t;

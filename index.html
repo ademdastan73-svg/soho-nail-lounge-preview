@@ -202,6 +202,40 @@ footer{border-top:1px solid rgba(214,173,98,.15);padding:50px 0 120px;color:var(
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 .mcall{display:none}
 
+
+/* perde açılışı (salondaki altın-kahve perdeler) */
+.curtain{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex}
+.curtain i{flex:1;background:repeating-linear-gradient(90deg,#3a2414 0,#5b3a1e 3%,#7a5226 5.5%,#4a2e17 8%,#2c1a0e 10.5%);box-shadow:inset 0 -80px 120px rgba(0,0,0,.55);transition:transform 1.7s cubic-bezier(.7,0,.2,1);position:relative}
+.curtain i:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#d6ad62,#8f6a2e);box-shadow:0 -2px 12px rgba(214,173,98,.5)}
+.curtain i:first-child{transform-origin:left top}.curtain i:nth-child(2){transform-origin:right top}
+.curtain .cm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .5s}
+.curtain .cm svg{width:86px;height:86px}
+.curtain .cm b{display:block;font:500 15px Jost;letter-spacing:.5em;color:var(--gold2);margin-top:14px;padding-left:.5em}
+.open .curtain i:first-child{transform:translateX(-104%) skewX(-4deg)}
+.open .curtain i:nth-child(2){transform:translateX(104%) skewX(4deg)}
+.open .curtain .cm{opacity:0}
+/* altın parıltılı yazı */
+.shine{background:linear-gradient(100deg,#c9974a 0%,#f6e2b2 22%,#fff5dc 30%,#d6ad62 42%,#b98a3e 60%,#f1d9a4 80%,#c9974a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+/* ince film greni */
+body:after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(4) infinite}
+@keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+/* sıcak taşlar */
+.stones{display:flex;gap:6px;margin:4px 0 2px;flex-wrap:wrap}
+.stones i{width:22px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5b524b,#2a2522 70%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.5);transition:background .5s,box-shadow .5s,transform .5s}
+.stones i.hot{background:radial-gradient(circle at 35% 30%,#ffd9a0,#e0763a 55%,#7a2e12);box-shadow:0 0 12px rgba(255,140,60,.65),inset 0 -2px 3px rgba(0,0,0,.35);transform:translateY(-2px)}
+.stl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:18px}
+/* galeri: altın çerçeve + büyütme */
+.gal figure{cursor:zoom-in;padding:6px;background:linear-gradient(145deg,#3a2a1c,#1c140f)}
+.gal figure img{border-radius:11px}
+.gal figure:after{inset:0;box-shadow:inset 0 0 0 1px rgba(214,173,98,.35)}
+.lb{position:fixed;inset:0;z-index:150;background:rgba(10,7,5,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lb.on{display:flex;animation:fi .35s ease}
+.lb img{max-height:88vh;max-width:92vw;border-radius:14px;box-shadow:0 0 0 1px rgba(214,173,98,.4),0 40px 120px rgba(0,0,0,.7)}
+/* parıltı imleci (sadece açılışta) */
+.spk{position:fixed;width:10px;height:10px;pointer-events:none;z-index:120;color:#f6e2b2;animation:spk .9s ease-out forwards}
+@keyframes spk{from{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}to{opacity:0;transform:translate(-50%,calc(-50% + 26px)) scale(.2) rotate(120deg)}}
+
 @media (max-width:960px){
   nav{display:none}
   #chand{right:-30%;top:0;width:120%;height:70%;opacity:.55}
@@ -233,6 +267,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<div class="curtain" aria-hidden="true"><i></i><i></i><div class="cm"><svg><use href="#crest"/></svg><b>SOHO</b></div></div>
 <div class="preview">Design preview prepared for Soho Nail Lounge</div>
 
 <svg width="0" height="0" style="position:absolute">
@@ -256,7 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
   <div class="wrap">
     <div class="hero-t" id="intro">
       <div class="eyebrow">Houston's Premier Manicure &amp; Pedicure Destination</div>
-      <h1>Unwind <em>your stress.</em></h1>
+      <h1>Unwind <em class="shine">your stress.</em></h1>
       <p class="lead">Hot-stone spa pedicures, nails that look like tiny works of art, and an hour that is just for you, under the chandeliers on Katy Freeway.</p>
       <div class="ctas">
         <a class="btn b-gold" href="tel:+18324910860">Call to book</a>
@@ -277,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
     <div class="rit-head">
       <div>
         <div class="eyebrow">The pedicure rituals</div>
-        <h2 class="h2 up">Six steps <em>deeper</em><br>into relaxation.</h2>
+        <h2 class="h2 up">Six steps <em class="shine">deeper</em><br>into relaxation.</h2>
       </div>
       <p class="lead up">Every pedicure starts with a warm, sanitized bath. Each step up adds more: paraffin, aromatherapy, a shoulder massage, and longer on the hot stones.</p>
     </div>
@@ -288,6 +323,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
         <h3 id="rn"></h3>
         <div class="pr" id="rp"></div>
         <ul id="rl"></ul>
+        <div class="stl">Hot stones · <span id="stn"></span></div><div class="stones" id="stones"></div>
         <div class="mins">
           <div class="bar"><span>Hot-stone massage</span><div class="tr"><i id="b1"></i></div><b id="m1"></b></div>
           <div class="bar"><span>Shoulder massage</span><div class="tr"><i id="b2"></i></div><b id="m2"></b></div>
@@ -317,7 +353,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="sec" id="gallery">
   <div class="wrap">
     <div class="eyebrow">Recent work</div>
-    <h2 class="h2 up">Little works <em>of art.</em></h2>
+    <h2 class="h2 up">Little works <em class="shine">of art.</em></h2>
     <div class="orn"><svg><use href="#spark"/></svg></div>
     <p class="lead up">Gel-X, builder gel, dip, acrylic, ombre, chrome and hand-painted designs. Bring a reference photo and we'll bring it to life.</p>
     <div class="gal" id="gal"></div>
@@ -327,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="sec" style="padding-top:20px">
   <div class="wrap">
     <div class="eyebrow">Ask for them by name</div>
-    <h2 class="h2 up">Our regulars <em>have favorites.</em></h2>
+    <h2 class="h2 up">Our regulars <em class="shine">have favorites.</em></h2>
     <p class="lead up" style="margin-top:18px">These are the names our clients mention most in their reviews, in their own words.</p>
     <div class="techs" id="techs"></div>
   </div>
@@ -345,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="sec" id="menu">
   <div class="wrap">
     <div class="eyebrow">The full menu</div>
-    <h2 class="h2 up">Everything, <em>with prices.</em></h2>
+    <h2 class="h2 up">Everything, <em class="shine">with prices.</em></h2>
     <div class="tabs" id="tabs"></div>
     <div id="panels"></div>
   </div>
@@ -354,7 +390,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="sec" id="visit" style="padding-top:40px">
   <div class="wrap">
     <div class="eyebrow">Visit us</div>
-    <h2 class="h2 up" style="margin-bottom:46px">Village Plaza <em>at Bunker Hill.</em></h2>
+    <h2 class="h2 up" style="margin-bottom:46px">Village Plaza <em class="shine">at Bunker Hill.</em></h2>
     <div class="visit">
       <div class="vcard up">
         <div class="vrow"><svg class="i"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>9738 Katy Fwy, Suite 200</b><span>Houston, TX 77055 · next to Memorial City</span></div></div>
@@ -405,7 +441,7 @@ lad.innerHTML=R.map((r,i)=>`<button class="step up" data-i="${i}"><span class="n
 function pick(i){const r=R[i];lad.querySelectorAll(".step").forEach((b,k)=>b.classList.toggle("on",k===i));
  $("#rk").textContent="Ritual 0"+(i+1)+" of 06";$("#rn").textContent=r[0];$("#rp").textContent="$"+r[1]+" · "+r[2];
  $("#rl").innerHTML=r[3].map(x=>`<li>${x}</li>`).join("");
- $("#b1").style.width=(r[4]/12*100)+"%";$("#b2").style.width=(r[5]/12*100)+"%";$("#m1").textContent=r[4]+" min";$("#m2").textContent=r[5]?r[5]+" min":"—";}
+ $("#b1").style.width=(r[4]/12*100)+"%";$("#b2").style.width=(r[5]/12*100)+"%";$("#m1").textContent=r[4]+" min";$("#stones").innerHTML=Array.from({length:12},(_,k)=>`<i class="${k<r[4]?"hot":""}" style="transition-delay:${k*40}ms"></i>`).join("");$("#stn").textContent=r[4]+" minutes";$("#m2").textContent=r[5]?r[5]+" min":"—";}
 lad.addEventListener("click",e=>{const b=e.target.closest(".step");if(b){pick(+b.dataset.i);auto=false}});
 lad.addEventListener("mouseover",e=>{const b=e.target.closest(".step");if(b&&matchMedia("(hover:hover)").matches){pick(+b.dataset.i);auto=false}});
 let cur=2,auto=true;pick(cur);
@@ -445,6 +481,23 @@ $("#panels").innerHTML=keys.map((k,i)=>`<div class="panel ${i?"":"on"}" data-k="
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.toggle("on",x.dataset.k===b.dataset.k))});
 })();
 </script>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(function(){
+  const lb=document.getElementById("lb");
+  document.getElementById("gal").addEventListener("click",e=>{const f=e.target.closest("figure");if(!f)return;lb.querySelector("img").src=f.querySelector("img").currentSrc||f.querySelector("img").src;lb.classList.add("on")});
+  lb.addEventListener("click",()=>lb.classList.remove("on"));addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const go=()=>setTimeout(()=>document.documentElement.classList.add("open"),rm?0:350);
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+  setTimeout(()=>document.documentElement.classList.add("open"),3500);
+  if(rm||!matchMedia("(hover:hover)").matches)return;
+  const hero=document.querySelector(".hero");let last=0;
+  hero.addEventListener("pointermove",e=>{const n=performance.now();if(n-last<45)return;last=n;
+    const s=document.createElement("div");s.className="spk";s.innerHTML='<svg width="10" height="10"><use href="#spark"/></svg>';
+    s.style.left=e.clientX+(Math.random()-.5)*14+"px";s.style.top=e.clientY+(Math.random()-.5)*14+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),900)});
+})();
+</script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
@@ -454,7 +507,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)r
   gsap.registerPlugin(ScrollTrigger);
   const lenis=new Lenis({lerp:.09});window.__lenis=lenis;addEventListener('load',()=>{lenis.resize();ScrollTrigger.refresh()});document.querySelectorAll('img').forEach(i=>i.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true}));lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=a.getAttribute("href");if(t.length>1&&document.querySelector(t)){e.preventDefault();lenis.scrollTo(t,{offset:-76})}}));
-  gsap.from("#intro > *",{y:34,opacity:0,duration:1.1,stagger:.12,ease:"power3.out",delay:.2,clearProps:"transform"});
+  gsap.from("#intro > *",{y:34,opacity:0,duration:1.1,stagger:.12,ease:"power3.out",delay:1.3,clearProps:"transform"});
   ScrollTrigger.batch(".up",{start:"top 90%",onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:.9,stagger:.07,ease:"power3.out",overwrite:true})});
   gsap.to("#insideBg",{yPercent:12,ease:"none",scrollTrigger:{trigger:".inside",start:"top bottom",end:"bottom top",scrub:true}});
 })();
